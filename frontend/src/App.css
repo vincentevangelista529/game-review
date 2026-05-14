@@ -1,0 +1,39 @@
+:root {
+  --bg: #0a0a0f;          /* almost black */
+  --surface: #13131a;     /* card background */
+  --surface-hover: #1e1e2e; /* card hover */
+  --primary: #6c63ff;     /* purple accent */
+  --primary-hover: #5a52d5;
+  --text-primary: #ffffff;
+  --text-secondary: #8b8b9e;
+  --border: #2a2a3e;
+}
+
+input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  outline: none;
+  width: 300px;
+}
+
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+}
+

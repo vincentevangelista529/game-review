@@ -1,0 +1,47 @@
+:root {
+  --bg: #0a0a0f;          /* almost black */
+  --surface: #13131a;     /* card background */
+  --surface-hover: #1e1e2e; /* card hover */
+  --primary: #6c63ff;     /* purple accent */
+  --primary-hover: #5a52d5;
+  --text-primary: #ffffff;
+  --text-secondary: #8b8b9e;
+  --border: #2a2a3e;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+
+.navbar-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+.navbar-links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  transition: background-color 0.2;
+}
+
+.navbar-links a:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
