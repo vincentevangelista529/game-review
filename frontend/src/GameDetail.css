@@ -1,0 +1,93 @@
+:root {
+  --bg: #0a0a0f;          /* almost black */
+  --surface: #13131a;     /* card background */
+  --surface-hover: #1e1e2e; /* card hover */
+  --primary: #6c63ff;     /* purple accent */
+  --primary-hover: #5a52d5;
+  --text-primary: #ffffff;
+  --text-secondary: #8b8b9e;
+  --border: #2a2a3e;
+}
+
+.game-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.game-detail img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.game-detail h1 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.review-form {
+  background-color: var(--surface);
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 900px;
+  
+}
+
+.review-form textarea {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  height: 100px;
+  resize: none;
+}
+
+.review-form select {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+}
+.review-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0 auto 12px auto;
+  max-width: 900px;
+}
+
+.review-card small {
+  color: var(--text-secondary);
+}
+
+h2 {
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--text-primary);
+}
+
+.game-detail p {
+  color: var(--text-secondary);
+}
+
+.review-card p {
+  color: var(--text-primary);
+}
+
+.review-card small {
+  color: var(--text-secondary);
+}
+
+.no-reviews {
+  color: var(--text-secondary);
+}

@@ -37,7 +37,7 @@ app.post('/register', async function(req, res){
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(password, saltRounds);
     
-    db.prepare ('INSERT INTO users (username, password) VALUES (?, ?) ').run(username, hasedPassword);
+    db.prepare ('INSERT INTO users (username, password) VALUES (?, ?) ').run(username, hashedPassword);
     
     res.json({ success: true, message: 'User Registered!'});
    
@@ -59,13 +59,30 @@ app.post('/login', async function(req, res){
     
     if(passwordMatch) {
       const token = jwt.sign({ id: user.id, username: user.username }, process.env.JWT_SECRET);
-      res.json({ success: true, token});
+      res.json({ success: true, token, username: user.username });
     } else {
       res.status(401).json({ message: 'Invalid Credentials'});
     }
   } catch(error) {
     console.error(error);
     res.status(500).json({ message: 'An error occured'})
+  }
+})
+
+app.post('/reviews', function(req, res){
+  const { game_id, game_name, rating, review } = req.body;
+  const token = req.headers.authorization?.split(' ')[1];
+  
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user_id = decoded.id
+
+    db.prepare('INSERT INTO reviews (user_id, game_id, game_name, rating, review) VALUES (?, ?, ?, ?, ?)')
+      .run(user_id, game_id, game_name, rating, review);
+
+    res.json({ success: true, message: 'Review Submitted!' });
+  } catch(error) {
+    res.status(401).json({ message: 'Unauthorized' });
   }
 })
 
@@ -79,6 +96,28 @@ app.get('/games', async function(req,res){
 
   res.json(data.results)
 })
+
+app.get('/games/:id', async function(req, res){
+  const id = req.params.id;
+  const apiKey = process.env.RAWG_API_KEY;
+
+  const response = await fetch(`https://api.rawg.io/api/games/${id}?key=${apiKey}`);
+  const data = await response.json();
+
+  res.json(data);
+})
+
+app.get('/reviews/:gameId', function(req, res){
+  const reviews = db.prepare(`
+    SELECT reviews.*, users.username
+    from reviews
+    JOIN users ON reviews.user_id = users.id
+    WHERE game_id = ?
+    `).all(req.params.gameId);
+  res.json(reviews);
+})
+
+
 
 
 

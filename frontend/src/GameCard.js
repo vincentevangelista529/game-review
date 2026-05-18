@@ -1,7 +1,9 @@
 import './GameCard.css'
+import { Link } from 'react-router-dom';
 
 function GameCard({ game }) {
   return (
+    <Link to={`/game/${game.id}`} style={{textDecoration: 'none'}}>
     <div className="game-card">
       <img src={game.background_image} alt={game.name} width="200"/>
       <div className="game-card-info">
@@ -10,6 +12,7 @@ function GameCard({ game }) {
       <p>📅Date Released: {game.released?.slice(0, 4) || 'TBA'}</p>
       </div>
     </div>
+    </Link>
   )
 }
 

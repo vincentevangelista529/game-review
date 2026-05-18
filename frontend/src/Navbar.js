@@ -1,18 +1,39 @@
+import { Link } from 'react-router-dom';
 import './Navbar.css';
 
-function Navbar() {
-  return ( 
-    <nav className="navbar">
-      <div className="navbar-logo">
-        🎮 GameZel!
-      </div>
-      <div className="navbar-links">
-        <a href = "/login">Login</a>
-        <a href = "/register">Register</a>
-      </div>
-    </nav>
-  )
-}
+  function Navbar() {
+    const token = localStorage.getItem('token');
+    const username = localStorage.getItem('username');
 
-export default Navbar;
+    function handleLogout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('username');
+      window.location.href = '/';
+    }
 
+    return (
+      <nav className="navbar">
+        <Link to="/" style={{ textDecoration: 'none' }}>
+        <div className="navbar-logo">
+          🎮 GameZel
+        </div>
+        </Link>
+        <div className="navbar-links">
+          {token ? (
+            <>
+            <span>Hi, {username}!</span>
+            <button onClick={handleLogout}>Logout</button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )
+        }
+        </div>
+      </nav>
+    )
+  }
+
+  export default Navbar;
